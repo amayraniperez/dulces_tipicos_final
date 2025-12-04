@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Arte Del Dulce Poblano</title>
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f3f0ff;
+    color: #333;
+}
+
+/* ====== BOTONES DE NAVEGACIÓN ====== */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: linear-gradient(135deg, #8B0000, #b71c1c);
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 10px 0;
+    z-index: 1000;
+}
+
+nav button {
+    background: #ffd700;
+    color: #8B0000;
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav button:hover {
+    background: #ffcc00;
+}
+
+/* ====== SECCIONES ====== */
+section {
+    display: none;
+    padding-top: 100px; /* para que no quede detrás del nav */
+}
+
+section.active {
+    display: block;
+}
+
+/* ====== SECCIÓN INICIO ====== */
+/* Logo y título */
+#inicio .logo {
+    position: absolute;
+    top: 70px; /* antes estaba 15px, sube para que no lo tape la barra */
+    left: 15px;
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    z-index: 20;
+    animation: logoBounce 2s infinite alternate;
+}
+
+@keyframes logoBounce {
+0% { transform: translateY(0) rotate(0deg); }
+50% { transform: translateY(-5px) rotate(-2deg); }
+100% { transform: translateY(0) rotate(2deg); }
+}
+
+
+#inicio .titulo {
+position: absolute;
+top: 15%; 
+left: 50%;
+transform: translateX(-50%);
+color: #fffaf0;
+font-size: 3em;
+font-weight: 900;
+text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+z-index: 15;
+text-align: center;
+}
+
+
+.carrusel {
+position: relative;
+width: 100%;
+height: 65vh; 
+overflow: hidden;
+}
+
+.carrusel .slides img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.carrusel .slides img.active {
+    display: block;
+}
+
+/* Botones */
+.carrusel button.prev,
+.carrusel button.next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0,0,0,0.4);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 2em;
+    cursor: pointer;
+    border-radius: 50%;
+    user-select: none;
+    z-index: 5;
+    transition: 0.3s;
+}
+
+.carrusel button.prev:hover,
+.carrusel button.next:hover {
+    background-color: rgba(0,0,0,0.7);
+}
+
+.carrusel button.prev { left: 20px; }
+.carrusel button.next { right: 20px; }
+
+/* Dots indicadores */
+.carrusel .dots {
+    text-align: center;
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    z-index: 5;
+}
+
+.carrusel .dots .dot {
+    height: 12px;
+    width: 12px;
+    margin: 0 4px;
+    background-color: rgba(255,255,255,0.7);
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.carrusel .dots .dot.active {
+    background-color: #ffd700;
+}
+
+/* Metáfora y objetivo debajo */
+.metafora {
+    font-style: italic;
+    color: #fff;
+    background: linear-gradient(135deg, #ff8a00, #ffda00);
+    display: block;
+    padding: 20px 25px;
+    border-radius: 15px;
+    font-size: 1.5em;
+    margin: 30px auto 15px auto;
+    text-align: center;
+    max-width: 900px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s;
+}
+
+.metafora:hover {
+    transform: scale(1.05);
+}
+
+/* Objetivo */
+.objetivo {
+    background: linear-gradient(135deg, #ffda00, #ff8a00);
+    color: #8B0000;
+    padding: 18px 25px;
+    font-weight: bold;
+    border-radius: 15px;
+    display: block;
+    margin: 15px auto 40px auto;
+    text-align: center;
+    max-width: 900px;
+    font-size: 1.3em;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s;
+}
+
+.objetivo:hover {
+    transform: scale(1.05);
+}
+
+/* ====== SOBRE NUESTRA TIENDA ====== */
+.sobre-tienda {
+    background-color: #b72a1a;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.sobre-tienda h2 {
+    color: #ffffff; /* título en blanco */
+    font-size: 2.2em; /* un poquito más grande */
+    border-bottom: 3px solid #ffcc80;
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 25px;
+}
+
+.sobre-tienda p {
+    max-width: 900px;
+    margin: 0 auto 20px;
+    line-height: 1.8em; /* un poco más espaciado para mejor lectura */
+    font-size: 1.15em; /* texto más grande */
+    text-align: justify;
+    color: #ffffff; /* texto en blanco para contraste */
+}
+
+/* ====== SECCIÓN DULCES ====== */
+#dulces {
+    background-color: #fff3e0;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+#searchInput {
+    display: block;
+    margin: 20px auto;
+    padding: 10px;
+    width: 90%;
+    max-width: 400px;
+    border: 2px solid #8B0000;
+    border-radius: 8px;
+    font-size: 1em;
+}
+
+.dulces-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.tarjeta {
+    background-color: white;
+    border: 2px solid #ffcc80;
+    border-radius: 12px;
+    width: 280px;
+    margin: 15px;
+    box-shadow: 3px 3px 10px rgba(0,0,0,0.2);
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.tarjeta:hover {
+    transform: scale(1.05);
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.tarjeta h3 {
+    color: #8B0000;
+    margin: 10px 0;
+}
+
+.tarjeta p {
+    padding: 0 12px 10px 12px;
+    font-size: 0.9em;
+    text-align: justify;
+}
+
+.precio {
+    background-color: #8B0000;
+    color: white;
+    font-weight: bold;
+    border-radius: 6px;
+    padding: 6px;
+    width: fit-content;
+    margin: 0 auto 10px;
+}
+
+/* ====== SECCIÓN NOSOTROS ====== */
+#nosotros {
+    background-color: #8B0000;
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+#nosotros h2 {
+    font-size: 2em;
+    border-bottom: 2px solid #ffd700;
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 20px;
+}
+
+#nosotros p {
+    max-width: 900px;
+    margin: 0 auto 20px;
+    line-height: 1.7em;
+    font-size: 1.05em;
+    text-align: justify;
+}
+
+.mapa {
+    margin: 30px auto;
+    max-width: 800px;
+    border: 3px solid #ffd700;
+    border-radius: 10px;
+    overflow: hidden;
+}
+</style>
+<style>
+/* === CHATBOT === */
+.chatbot-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #8B0000;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+    z-index: 9999;
+}
+
+.chatbot-window {
+    display: none;
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 320px;
+    max-width: calc(100% - 40px);
+    height: 420px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0px 4px 18px rgba(0,0,0,0.3);
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.chatbot-window.show {
+    display: flex;
+}
+
+.chatbot-header {
+    background: #8B0000;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.chatbot-close {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 6px;
+}
+
+.chatbot-messages {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    font-size: 0.9em;
+    background: #fbfbfb;
+}
+
+.chatbot-messages p {
+    margin: 8px 0;
+}
+
+.chatbot-messages .bot {
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 8px 10px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+.chatbot-messages .user {
+    text-align: right;
+}
+
+.chatbot-messages .user .bubble {
+    background: #8B0000;
+    color: white;
+    padding: 8px 10px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+/* input */
+.chatbot-input {
+    display: flex;
+    border-top: 1px solid #e6e6e6;
+    padding: 8px;
+    gap: 8px;
+    background: white;
+}
+
+.chatbot-input input {
+    flex: 1;
+    border: 1px solid #ddd;
+    padding: 8px 10px;
+    font-size: 0.95em;
+    border-radius: 6px;
+}
+
+.chatbot-input button {
+    background: #8B0000;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+/* === QR SECTION === */
+.qr-section {
+    background-color: #fff3e0;
+    text-align: center; /* Esto centra el texto en línea, pero mejor usar flex */
+    padding: 40px 20px;
+    margin-top: 20px;
+    border-top: 4px solid #ffcc80;
+
+    display: flex;
+    flex-direction: column; /* columna: imagen arriba, texto abajo */
+    align-items: center;    /* centra horizontalmente todo */
+    justify-content: center;
+    gap: 15px;              /* espacio entre imagen y texto */
+}
+
+.qr-section h3 {
+    color: #8B0000;        /* Rojo oscuro para que contraste */
+    font-size: 1.6em;
+    margin-bottom: 15px;
+}
+
+.qr-section img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    border: 3px solid #8B0000;
+    border-radius: 10px;
+    background-color: rgb(227, 13, 13);
+    padding: 10px;
+}
+
+.qr-section p {
+    font-size: 1em;
+    color: #8B0000;
+    font-weight: bold;
+    margin: 0; /* El gap de flexbox maneja el espacio */
+}
+
+/* ====== Sección de Video ====== */
+#video {
+    text-align: center;
+    background-color: #f9f3ef; /* color de fondo suave para destacar el video */
+    padding: 40px 20px;
+    margin: 30px 0;
+}
+
+#video h2 {
+    color: #d35400; /* título destacado */
+    font-size: 2em;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+}
+
+#video p {
+    font-size: 1.1em;
+    color: #555555;
+    margin-bottom: 25px;
+}
+
+#video video {
+    width: 90%;
+    max-width: 800px;
+    border-radius: 15px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.4);
+}
+
+/* ====== SECCIÓN CULTURA ====== */
+#cultura {
+    background: linear-gradient(135deg, #fff0e6, #ffe0b3); /* Fondo cálido degradado */
+    color: #8B0000; /* Texto rojo oscuro para contraste */
+    padding: 50px 20px;
+    text-align: center;
+}
+
+#cultura h2 {
+    font-size: 2.2em;
+    font-weight: 900;
+    margin-bottom: 30px;
+    color: #8B0000;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+}
+
+#cultura p {
+    max-width: 900px;
+    margin: 20px auto;
+    line-height: 1.8em;
+    font-size: 1.1em;
+    text-align: justify;
+}
+
+/* Tarjetas dentro de esta sección */
+#cultura .dulces-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 40px;
+    gap: 20px;
+}
+
+#cultura .tarjeta {
+    background-color: white;
+    border: 2px solid #ffd700;
+    border-radius: 12px;
+    width: 280px;
+    box-shadow: 2px 2px 15px rgba(0,0,0,0.2);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#cultura .tarjeta:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 3px 3px 20px rgba(0,0,0,0.3);
+}
+
+#cultura .tarjeta img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+#cultura .tarjeta h3 {
+    color: #8B0000;
+    margin: 10px 0;
+    font-size: 1.2em;
+}
+
+#cultura .tarjeta p {
+    padding: 0 12px 12px 12px;
+    font-size: 0.95em;
+    text-align: justify;
+}
+#faq {
+    background-color: #fff3e0;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+#faq h2 {
+    color: #8B0000;
+    font-size: 2em;
+    margin-bottom: 25px;
+}
+
+#faq details {
+    max-width: 700px;
+    margin: 10px auto;
+    background-color: #ffd700;
+    padding: 15px 20px;
+    border-radius: 10px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+#faq details:hover {
+    background-color: #ffcc00;
+    transform: scale(1.02);
+}
+
+#faq summary {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+#faq details p {
+    margin-top: 10px;
+    font-size: 0.95em;
+    line-height: 1.5em;
+}
+#promociones {
+    background-color: #fff8e1;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+#promociones h2 {
+    color: #8B0000;
+    font-size: 2em;
+    margin-bottom: 30px;
+}
+
+.promociones-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.promocion {
+    background-color: #ffcc80;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 300px;
+    box-shadow: 2px 2px 12px rgba(0,0,0,0.2);
+    font-weight: bold;
+}
+
+.promocion h3 {
+    color: #8B0000;
+    margin-bottom: 10px;
+}
+
+.promocion p {
+    margin: 5px 0;
+}
+
+.precio-promocion {
+    background-color: #8B0000;
+    color: white;
+    border-radius: 6px;
+    padding: 6px;
+    margin-top: 10px;
+    display: inline-block;
+}
+
+.whatsapp-link {
+    text-decoration: none;
+    color: #000; 
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+}
+
+.whatsapp-icon {
+    width: 20px;        
+    height: 20px;       
+    margin-right: 10px; 
+    vertical-align: middle;
+}
+</style>
+</head>
+<body>
+
+<!-- ====== NAVEGACIÓN ====== -->
+<nav>
+    <button onclick="showSection('inicio')">Inicio</button>
+    <button onclick="showSection('dulces')">Dulces</button>
+    <button onclick="showSection('cultura')">Cultura</button>
+    <button onclick="showSection('recetas')">Recetas</button>
+    <button onclick="showSection('dulceMes')">Dulce del Mes</button>
+    <button onclick="showSection('faq')">FAQ</button>
+    <button onclick="showSection('video')">Video</button>
+    <button onclick="showSection('promociones')">Promociones</button>
+    <button onclick="showSection('nosotros')">Nosotros</button>
+</nav>
+
+<!-- ====== SECCIÓN 1: INICIO ====== -->
+<section id="inicio" class="active">
+    <!-- Logo fijo arriba a la izquierda -->
+    <img src="assets/LOGO.JPG" alt="Logo de la tienda" class="logo">
+
+    <!-- Título encima del carrusel -->
+    <h1 class="titulo">El Arte Del Dulce Poblano</h1>
+
+    <!-- Carrusel -->
+    <div class="carrusel">
+        <div class="slides">
+            <img src="assets/foto1.jpg" class="active">
+            <img src="assets/foto2.jpg">
+            <img src="assets/foto3.jpg">
+            <img src="assets/foto4.jpg">
+            <img src="assets/foto5.jpg">
+        </div>
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
+        <div class="dots">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
+            <span class="dot" data-index="3"></span>
+            <span class="dot" data-index="4"></span>
+        </div>
+    </div>
+
+    <!-- Metáfora y objetivo debajo del carrusel -->
+    <p class="metafora">"Cada dulce típico es una historia que se cocina a fuego lento en el corazón de Puebla."</p>
+    <p class="objetivo">Objetivo: Promover y comercializar los dulces típicos poblanos destacando su origen artesanal y la tradición cultural de cada pueblo.</p>
+
+    <!-- Sección unificada de Sobre la tienda -->
+    <div class="sobre-tienda">
+        <h2>Sobre Nuestra Tienda</h2>
+        <p>En <b>Dulces Típicos de Puebla</b> creemos que cada sabor cuenta una historia. Somos una tienda dedicada a ofrecer productos 100% artesanales elaborados con pasión, respeto y amor por la tradición. Nuestros dulces no solo endulzan el paladar, sino que transmiten el alma de nuestro pueblo, uniendo generaciones a través de la herencia gastronómica poblana.</p>
+
+        <p>Desde hace años, trabajamos con maestros dulceros locales que conservan recetas centenarias, transmitidas de padres a hijos. Cada pieza es cuidadosamente elaborada con ingredientes naturales, seleccionados por su frescura y calidad. En cada dulce hay una historia: la paciencia del artesano, la dulzura de la tradición y el orgullo de nuestras raíces.</p>
+
+        <p>En nuestra tienda encontrarás desde los clásicos <b>camotes y borrachitos</b> hasta joyas únicas como el <b>dulce de piñón</b> o las <b>tortitas de Santa Clara</b>. Cada producto lleva consigo el aroma, el color y la esencia de Puebla. No somos una simple dulcería, somos un rincón donde la cultura, el sabor y la historia se mezclan para crear momentos inolvidables.</p>
+
+        <p>Confiar en nosotros es apostar por la autenticidad. Nos comprometemos a brindarte dulces de la más alta calidad, elaborados bajo procesos tradicionales y con un toque moderno que preserva su esencia. En <b>Dulces Típicos de Puebla</b> te invitamos a redescubrir el valor de lo hecho a mano, a fuego lento y con el corazón.</p>
+    </div>
+</section>
+<section id="video">
+    <h2>Conoce Nuestra Tienda</h2>
+    <p>Te invitamos a conocer cómo elaboramos nuestros dulces típicos poblanos:</p>
+    <video controls style="width:100%; max-width:700px; display:block; margin:0 auto;">
+        <source src="assets/Green and White Natural Waterfall Video.mp4" type="video/mp4">
+        Tu navegador no soporta la reproducción de video.
+    </video>
+</section>
+
+<!-- ====== SECCIÓN 2: DULCES ====== -->
+<section id="dulces">
+    <input type="text" id="searchInput" placeholder="Buscar dulce...">
+    <div class="dulces-container" id="dulcesContainer">
+
+        <!-- TARJETAS: contenidos EXACTOS del ORIGINAL -->
+        <div class="tarjeta"><img src="assets/Camotes Poblanos.jpg"><h3>Camotes Poblanos</h3><p><b>Descripción:</b> Hechos con camote, azúcar y esencias naturales, son suaves y coloridos. Su preparación artesanal conserva la tradición virreinal poblana, representando la dulzura conventual de antaño.</p><p><b>Importancia:</b> Símbolo histórico de Puebla y emblema de su repostería típica.</p><p class="precio">$25 MXN</p></div>
+    <div class="tarjeta"><img src="assets/borrachitos.png"><h3>Borrachitos</h3><p><b>Descripción:</b> Dulces de masa gelatinosa con un toque de licor, de textura suave y color vibrante. Los sabores de rompope o tequila reflejan la alegría poblana.</p><p><b>Importancia:</b> Surgidos en conventos, son muestra del ingenio femenino en la repostería colonial.</p><p class="precio">$18 MXN</p></div>
+    <div class="tarjeta"><img src="assets/Tortitas de Santa Clara.jpg"><h3>Tortitas de Santa Clara</h3><p><b>Descripción:</b> Galletas con base de trigo y cubierta de dulce de pepita. Su mezcla entre lo indígena y lo español simboliza la fusión cultural de Puebla.</p><p><b>Importancia:</b> Receta conventual del siglo XVII, herencia viva de la cocina colonial.</p><p class="precio">$30 MXN</p></div>
+    <div class="tarjeta"><img src="assets/Muéganos Poblanos.jpg"><h3>Muéganos Poblanos</h3><p><b>Descripción:</b> Pequeños cubos de harina frita unidos con miel de piloncillo. Su textura crujiente y sabor profundo los hacen irresistibles.</p><p><b>Importancia:</b> Representan la unión familiar, elaborados tradicionalmente para compartir.</p><p class="precio">$20 MXN</p></div>
+    <div class="tarjeta"><img src="assets/Jamoncillos de Leche.jpeg"><h3>Jamoncillos de Leche</h3><p><b>Descripción:</b> Dulce suave hecho con leche, azúcar y nuez. Su sabor delicado y textura cremosa evocan la repostería tradicional.</p><p><b>Importancia:</b> Recuerdo de la infancia poblana, símbolo de la sencillez artesanal.</p><p class="precio">$22 MXN</p></div>
+    <div class="tarjeta"><img src="assets/Cocadas Poblanas.jpg"><h3>Cocadas Poblanas</h3><p><b>Descripción:</b> Hechas con coco rallado, leche y azúcar, horneadas hasta alcanzar un dorado perfecto.</p><p><b>Importancia:</b> Dulce conventual que combina lo tropical con lo tradicional poblano.</p><p class="precio">$25 MXN</p></div>
+    <div class="tarjeta"><img src="assets/Dulce de Piñón.jpg"><h3>Dulce de Piñón</h3><p><b>Descripción:</b> Preparado con piñón molido y azúcar, su sabor refinado lo convierte en uno de los dulces más apreciados.</p><p><b>Importancia:</b> Representa la delicadeza y exclusividad de la repostería poblana.</p><p class="precio">$45 MXN</p></div>
+    <div class="tarjeta"><img src="assets/Macarrones Poblanos.jpeg"><h3>Macarrones Poblanos</h3><p><b>Descripción:</b> No son pasta, sino pequeños dulces de almendra, azúcar y clara de huevo, horneados hasta lograr una textura crujiente.</p><p><b>Importancia:</b> Inspirados en la repostería europea, adaptados con maestría local.</p><p class="precio">$28 MXN</p></div>
+    <div class="tarjeta"><img src="assets/Alfeñiques.jpg"><h3>Alfeñiques</h3><p><b>Descripción:</b> Figuras coloridas hechas de azúcar moldeada, tradicionales del Día de Muertos.</p><p><b>Importancia:</b> Patrimonio cultural intangible; arte efímero que celebra la vida y la muerte.</p><p class="precio">$35 MXN</p></div>
+    <div class="tarjeta"><img src="assets/Mazapán Poblano.jpg"><h3>Mazapán Poblano</h3><p><b>Descripción:</b> Hecho con cacahuate tostado y azúcar, su textura se deshace en la boca, brindando un sabor auténtico.</p><p><b>Importancia:</b> Representa la humildad del campo poblano y su ingenio culinario.</p><p class="precio">$15 MXN</p></div>
+    <div class="tarjeta"><img src="assets/Palanquetas.jpg"><h3>Palanquetas</h3><p><b>Descripción:</b> Barritas de cacahuate y miel, crujientes y energéticas, ideales como merienda tradicional.</p><p><b>Importancia:</b> Dulce popular de ferias y fiestas poblanas.</p><p class="precio">$20 MXN</p></div>
+    <div class="tarjeta"><img src="assets/Dulce de Leche.jpg"><h3>Dulce de Leche</h3><p><b>Descripción:</b> Cremoso y dorado, elaborado lentamente con leche y azúcar hasta lograr un sabor profundo y reconfortante.</p><p><b>Importancia:</b> Presente en cada hogar poblano, un clásico del desayuno y la merienda.</p><p class="precio">$25 MXN</p></div>
+    <div class="tarjeta"><img src="assets/Cajeta Poblana.jpg"><h3>Cajeta Poblana</h3><p><b>Descripción:</b> Hecha con leche de cabra, azúcar y vainilla, cocida lentamente hasta adquirir su color ámbar y sabor intenso.</p><p><b>Importancia:</b> Un dulce que honra el trabajo artesanal y la paciencia del maestro dulcero.</p><p class="precio">$32 MXN</p></div>
+    <div class="tarjeta"><img src="assets/Ate de Frutas.jpg"><h3>Ate de Frutas</h3><p><b>Descripción:</b> Pasta de frutas naturales como guayaba o membrillo, cocidas con azúcar hasta obtener una consistencia firme y brillante.</p><p><b>Importancia:</b> Refleja la riqueza frutal de Puebla y su amor por lo natural.</p><p class="precio">$27 MXN</p></div>
+    <div class="tarjeta"><img src="assets/Roscas de Miel.JPG"><h3>Roscas de Miel</h3><p><b>Descripción:</b> Galletas suaves endulzadas con miel de abeja, horneadas con amor y tradición.</p><p><b>Importancia:</b> Dulce típico de temporada, asociado a la calidez del hogar y la convivencia familiar.</p><p class="precio">$22 MXN</p></div>
+
+    </div>
+</section>
+
+<section id="recetas">
+    <div style="background-color:#fff3e0; padding:40px 20px; text-align:center;">
+        
+        <h2 style="color:#8B0000; font-size:2em; border-bottom:3px solid #ffcc80; display:inline-block; padding-bottom:5px;">
+            Recetas Tradicionales Poblanas
+        </h2>
+
+        <p style="max-width:900px; margin:20px auto; text-align:justify; line-height:1.7em; font-size:1.05em;">
+            Descubre el arte detrás de los dulces típicos poblanos. Estas recetas han sido transmitidas 
+            de generación en generación, manteniendo vivo el sabor auténtico de nuestra tierra.
+        </p>
+
+        <!-- RECETA 1 -->
+        <div style="background:white; border:2px solid #ffcc80; border-radius:10px; padding:20px; max-width:900px; margin:25px auto; text-align:left; box-shadow:3px 3px 10px rgba(0,0,0,0.2);">
+            <h3 style="color:#8B0000; margin-bottom:10px;">🍠 Camotes Poblanos</h3>
+            <p><b>Ingredientes:</b></p>
+            <ul>
+                <li>1 kg de camote</li>
+                <li>500 g de azúcar</li>
+                <li>Esencia de lima, naranja o piña</li>
+                <li>Colorante vegetal opcional</li>
+            </ul>
+
+            <p><b>Preparación:</b></p>
+            <ol>
+                <li>Cocer el camote hasta suavizar.</li>
+                <li>Triturar y mezclar con el azúcar a fuego lento.</li>
+                <li>Agregar esencia al gusto.</li>
+                <li>Reposar la mezcla y formar pequeñas barras.</li>
+                <li>Dejar endurecer y envolver.</li>
+            </ol>
+        </div>
+
+        <!-- RECETA 2 -->
+        <div style="background:white; border:2px solid #ffcc80; border-radius:10px; padding:20px; max-width:900px; margin:25px auto; text-align:left; box-shadow:3px 3px 10px rgba(0,0,0,0.2);">
+            <h3 style="color:#8B0000; margin-bottom:10px;">🥥 Cocadas Poblanas</h3>
+            <p><b>Ingredientes:</b></p>
+            <ul>
+                <li>2 tazas de coco rallado</li>
+                <li>1 taza de azúcar</li>
+                <li>1 taza de leche</li>
+                <li>1 cucharada de vainilla</li>
+            </ul>
+
+            <p><b>Preparación:</b></p>
+            <ol>
+                <li>Mezclar el coco con leche y azúcar.</li>
+                <li>Cocinar a fuego medio hasta espesar.</li>
+                <li>Agregar la vainilla.</li>
+                <li>Formar porciones y hornear 10-12 minutos.</li>
+            </ol>
+        </div>
+
+        <!-- RECETA 3 -->
+        <div style="background:white; border:2px solid #ffcc80; border-radius:10px; padding:20px; max-width:900px; margin:25px auto; text-align:left; box-shadow:3px 3px 10px rgba(0,0,0,0.2);">
+            <h3 style="color:#8B0000; margin-bottom:10px;">🍪 Tortitas de Santa Clara</h3>
+            <p><b>Ingredientes:</b></p>
+            <ul>
+                <li>Harina de trigo</li>
+                <li>Manteca</li>
+                <li>Azúcar</li>
+                <li>Dulce de pepita</li>
+            </ul>
+
+            <p><b>Preparación:</b></p>
+            <ol>
+                <li>Hacer la masa y formar galletas.</li>
+                <li>Preparar la pasta de pepita.</li>
+                <li>Hornear las bases y cubrirlas con pepita caliente.</li>
+            </ol>
+        </div>
+
+    </div>
+</section>
+
+<section id="dulceMes">
+    <div style="background-color:#ffe8d1; padding:40px 20px; text-align:center;">
+        
+        <h2 style="color:#8B0000; font-size:2em; border-bottom:3px solid #ffcc80; display:inline-block; padding-bottom:5px;">
+            🍭 Dulce del Mes
+        </h2>
+
+        <p style="max-width:900px; margin:20px auto; text-align:justify; line-height:1.7em; font-size:1.05em;">
+            Cada mes seleccionamos un dulce especial para rendir homenaje a su tradición, historia y sabor único.
+        </p>
+
+        <div style="
+            margin:30px auto;
+            background:white;
+            width:330px;
+            border-radius:12px;
+            border:2px solid #ffcc80;
+            box-shadow:3px 3px 12px rgba(0,0,0,0.3);
+            padding:20px;">
+            
+            <img src="d:/HTML ROBERTO CARLOS/IMAGENES DE DULCES/Dulce de Piñón.jpg"
+                 style="width:100%; height:200px; object-fit:cover; border-radius:10px;">
+
+            <h3 style="color:#8B0000; margin:15px 0;">✨ Dulce de Piñón</h3>
+
+            <p style="text-align:justify; font-size:0.95em;">
+                Considerado uno de los dulces más finos de Puebla gracias a su sabor delicado y proceso artesanal. 
+                Elaborado con piñón rosado molido y azúcar, su textura suave lo convierte en una verdadera joya poblana.
+            </p>
+
+            <p style="background:#8B0000; color:white; padding:10px; border-radius:8px; font-weight:bold;">
+                Precio especial del mes: $40 MXN
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+
+<section id="cultura">
+    <h2>Importancia de Preservar la Cultura Poblana</h2>
+        <p>
+La preservación de la cultura poblana a través de sus dulces típicos es fundamental para mantener viva la riqueza histórica, social y gastronómica de nuestra región. Cada dulce, desde los tradicionales muéganos, camotes y tortitas de Santa Clara hasta las pepitorias y alegrías, representa siglos de tradición, esfuerzo y creatividad transmitidos de generación en generación. Estos postres no solo son deliciosos, sino también testimonios de la historia de Puebla, reflejando la mezcla de culturas, costumbres y valores que han dado forma a nuestra identidad.
+</p>
+
+<p>
+Conservar estas recetas artesanales permite proteger técnicas culinarias únicas que han sido perfeccionadas con paciencia y dedicación. Cada ingrediente, cada proceso de elaboración y cada detalle del dulce tiene un significado, y al preservarlos, garantizamos que las futuras generaciones puedan conectar con sus raíces, aprender sobre la cultura local y valorar el trabajo de los artesanos que han mantenido vivas estas tradiciones a lo largo de los años.
+</p>
+
+<p>
+Más allá de su valor cultural, los dulces típicos también desempeñan un papel importante en la economía local. Familias y pequeños productores dependen de la producción de estos postres para sostener sus negocios, y su promoción atrae turismo gastronómico, generando empleos y visibilidad para productos auténticos y artesanales. De esta manera, preservar los dulces típicos no solo protege la cultura, sino que también contribuye al desarrollo económico y social de la región.
+</p>
+
+<p>
+Además, cuidar estas tradiciones fomenta la creatividad y la innovación culinaria. Conocer y respetar las recetas originales permite a chefs y artesanos experimentar, creando nuevas versiones y presentaciones que mantienen la esencia del dulce, pero adaptándose a los gustos contemporáneos, asegurando que la tradición evolucione sin perder su autenticidad.
+</p>
+
+<p>
+Preservar los dulces típicos poblanos también fortalece el orgullo regional y la identidad cultural. Cada bocado cuenta una historia, conecta a las personas con su patrimonio y refuerza el sentimiento de pertenencia a una comunidad que valora sus costumbres y su legado. En un mundo globalizado, donde las tradiciones corren el riesgo de desaparecer, proteger y difundir estas prácticas culinarias se convierte en un acto de respeto hacia nuestra historia y hacia quienes han trabajado por mantenerla viva.
+</p>
+
+<p>
+En conclusión, la importancia de preservar los dulces típicos de Puebla radica en su capacidad para transmitir identidad, historia, valores y orgullo cultural; en fortalecer la economía local y fomentar el turismo; en promover la creatividad y la innovación dentro de un marco tradicional; y, sobre todo, en garantizar que las futuras generaciones puedan disfrutar, aprender y continuar con una tradición que es un verdadero tesoro de nuestra región.
+</p>
+
+
+
+
+    <div class="dulces-container">
+        <div class="tarjeta">
+            <img src="assets/Muéganos Poblanos.jpg" alt="Muéganos Poblanos">
+            <h3>Tradición Familiar</h3>
+            <p>Los dulces son preparados con recetas transmitidas de padres a hijos, conservando la autenticidad de Puebla.</p>
+        </div>
+        <div class="tarjeta">
+            <img src="assets/Tortitas de Santa Clara.jpg" alt="Tortitas de Santa Clara">
+            <h3>Historia Viva</h3>
+            <p>Cada receta cuenta la historia de los conventos y familias tradicionales, manteniendo viva nuestra cultura.</p>
+        </div>
+        <div class="tarjeta">
+            <img src="assets/Dulce de Piñón.jpg" alt="Dulce de Piñón">
+            <h3>Identidad Cultural</h3>
+            <p>Los dulces no solo endulzan el paladar, también transmiten los valores, colores y sabores de Puebla.</p>
+        </div>
+    </div>
+</section>
+
+<section id="promociones">
+    <h2>🎉 Promociones y Ofertas Especiales</h2>
+    <div class="promociones-container">
+        <div class="promocion">
+            <h3>Combo Tradicional</h3>
+            <p>Lleva 3 dulces típicos y recibe un 10% de descuento.</p>
+            <p class="precio-promocion">$65 MXN</p>
+        </div>
+        <div class="promocion">
+            <h3>Pack Fiesta</h3>
+            <p>Incluye 5 dulces variados + caja decorativa especial.</p>
+            <p class="precio-promocion">$120 MXN</p>
+        </div>
+        <div class="promocion">
+            <h3>Oferta Semanal</h3>
+            <p>10% de descuento en todos los borrachitos durante la semana.</p>
+            <p class="precio-promocion">Variable según cantidad</p>
+        </div>
+    </div>
+</section>
+
+<section id="faq">
+    <h2>❓ Preguntas Frecuentes</h2>
+
+    <details>
+        <summary>¿Los dulces son frescos?</summary>
+        <p>Sí, producimos diariamente para garantizar sabor y calidad óptimos.</p>
+    </details>
+
+    <details>
+        <summary>¿Realizan envíos a toda la República?</summary>
+        <p>Sí, enviamos nuestros dulces a cualquier parte de México, asegurando que lleguen intactos.</p>
+    </details>
+
+    <details>
+        <summary>¿Aceptan pedidos especiales para eventos?</summary>
+        <p>¡Claro! Podemos preparar pedidos personalizados para bodas, cumpleaños o regalos corporativos.</p>
+    </details>
+
+    <details>
+        <summary>¿Cuál es su horario de atención?</summary>
+        <p>Atendemos de lunes a sábado de 9:00 a 19:00 hrs. En días festivos consulta nuestras redes sociales.</p>
+    </details>
+
+    <details>
+        <summary>¿Cómo puedo contactarlos?</summary>
+        <p>Puedes llamarnos al (222) 345 6789 o escribir por WhatsApp al +52 222 123 4567.</p>
+    </details>
+</section>
+
+<!-- ====== SECCIÓN 3: NOSOTROS ====== -->
+<section id="nosotros">
+    <h2>Sobre Nosotros</h2>
+    <p>En <b>Dulces Típicos de Puebla</b> mantenemos viva una tradición que ha endulzado generaciones. Nuestros dulces son elaborados de manera artesanal por manos poblanas expertas, que conservan las recetas originales de los antiguos conventos y familias tradicionales.</p>
+    <p>Nos enorgullece ser guardianes del sabor y de la historia de nuestra región, ofreciendo productos que reflejan el amor, la paciencia y la identidad cultural de Puebla. Nuestro compromiso es compartir esta herencia con el mundo, una pieza dulce a la vez.</p>
+
+    <div class="mapa">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3763.312980498326!2d-98.19982032493903!3d19.044999152120577!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85cfc0f8b60433b3%3A0x83fbc51f858f11b4!2sCalle%20de%20los%20Dulces%2C%20Centro%20Hist%C3%B3rico%2C%2072000%20Puebla%2C%20Pue.!5e0!3m2!1ses!2smx!4v1730667890384!5m2!1ses!2smx" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+    <p><b>Ubicación:</b> 
+        <a href="https://www.google.com/maps/place/Calle+de+los+Dulces,+Centro+Hist%C3%B3rico,+72000+Puebla,+Pue./@19.045034,-98.1976317,17z" target="_blank">
+            Calle de los Dulces Típicos, Centro Histórico, Puebla, México
+        </a>
+</p>
+    <p><b>Teléfonos:</b> (222) 345 6789 | (222) 987 6543</p>
+    <p>
+  <b>WhatsApp:</b> 
+  <a href="https://wa.me/522221234567" target="_blank" class="whatsapp-link">
+    <img src="assets/whatsapp.jpg" 
+         alt="WhatsApp" class="whatsapp-icon">
+    +52 222 123 4567
+  </a>
+</p>
+
+
+    <p>&copy; 2025 Dulces Típicos de Puebla — Tradición y sabor hechos en casa.</p>
+
+<!-- === SECCIÓN QR (AGREGADA) === -->
+<div class="qr-section">
+    <h3>📱 Escanea nuestro QR</h3>
+    <!-- Cambia la ruta si tu imagen QR está en otra carpeta -->
+    <img src="assets/QR.JPG" alt="Código QR de la tienda">
+    <p>Escanéalo para visitar nuestra tienda o seguirnos en redes sociales.</p>
+</section>
+
+<!-- === CHATBOT (AGREGADO) === -->
+<div class="chatbot-window" id="chatbotWindow">
+    <div class="chatbot-header">
+        <div>Asistente Virtual 🍬</div>
+        <button class="chatbot-close" id="chatClose" title="Cerrar">✕</button>
+    </div>
+    <div class="chatbot-messages" id="chatbotMessages">
+        <p class="bot"><b>Bot:</b> ¡Hola! Bienvenido a Dulces Típicos de Puebla 🍭<br>¿En qué puedo ayudarte hoy?</p>
+    </div>
+    <div class="chatbot-input">
+        <input type="text" id="userInput" placeholder="Escribe tu mensaje...">
+        <button id="sendBtn">Enviar</button>
+    </div>
+</div>
+
+<button class="chatbot-button" id="chatToggle" title="Abrir chat">💬</button>
+
+<script>
+    // Chatbot básico — funciona sin cambiar tu contenido original
+    (function() {
+        const chatToggle = document.getElementById('chatToggle');
+        const chatbotWindow = document.getElementById('chatbotWindow');
+        const chatClose = document.getElementById('chatClose');
+        const sendBtn = document.getElementById('sendBtn');
+        const userInput = document.getElementById('userInput');
+        const messages = document.getElementById('chatbotMessages');
+
+        function openChat() {
+            chatbotWindow.classList.add('show');
+            userInput.focus();
+        }
+
+        function closeChat() {
+            chatbotWindow.classList.remove('show');
+        }
+
+        chatToggle.addEventListener('click', function() {
+            if (chatbotWindow.classList.contains('show')) {
+                closeChat();
+            } else {
+                openChat();
+            }
+        });
+
+        chatClose.addEventListener('click', closeChat);
+
+        function appendMessage(who, text) {
+            const p = document.createElement('p');
+            if (who === 'user') {
+                p.className = 'user';
+                p.innerHTML = '<span class="bubble"><b>Tú:</b> ' + escapeHtml(text) + '</span>';
+            } else {
+                p.className = 'bot';
+                p.innerHTML = '<b>Bot:</b> ' + escapeHtml(text);
+            }
+            messages.appendChild(p);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function escapeHtml(unsafe) {
+            return unsafe
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;")
+              .replace(/"/g, "&quot;")
+              .replace(/'/g, "&#039;");
+        }
+
+        function botResponse(text) {
+            text = text.toLowerCase();
+            if (text.includes('hola') || text.includes('buenas')) {
+                return "¡Hola! 😊 ¿Te gustaría conocer nuestros dulces más populares?";
+            }
+            if (text.includes('precio') || text.includes('cuánto') || text.includes('cost')) {
+                return "Nuestros precios van desde $15 hasta $45 MXN según el tipo de dulce 🍬.";
+            }
+            if (text.includes('ubicación') || text.includes('dónde') || text.includes('direccion')) {
+                return "Nos encontramos en la Calle de los Dulces, Centro Histórico, Puebla 📍. Revisa la sección de ubicación en la página.";
+            }
+            if (text.includes('horario') || text.includes('hora')) {
+                return "Nuestro horario es de 9:00 a 19:00 hrs, de lunes a sábado. (Verifica en redes para días festivos.)";
+            }
+            if (text.includes('contacto') || text.includes('whatsapp')) {
+                return "Puedes contactarnos al (222) 345 6789 o por WhatsApp al +52 222 123 4567.";
+            }
+            return "Disculpa, soy un asistente virtual sencillo 😅. Puedo ayudar con ubicación, precios y contacto. Escribe 'ubicación', 'precio' o 'contacto'.";
+        }
+
+        sendBtn.addEventListener('click', function() {
+            const text = userInput.value.trim();
+            if (!text) return;
+            appendMessage('user', text);
+            userInput.value = '';
+            setTimeout(function() {
+                appendMessage('bot', botResponse(text));
+            }, 400);
+        });
+
+        userInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                sendBtn.click();
+            }
+        });
+    })();
+</script>
+<script>
+// Navegación de secciones
+function showSection(id) {
+    const sections = document.querySelectorAll('section');
+    sections.forEach(sec => sec.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+// Buscador funcional
+const searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('keyup', function() {
+    const filter = searchInput.value.toLowerCase();
+    const tarjetas = document.querySelectorAll('#dulcesContainer .tarjeta');
+    tarjetas.forEach(tarjeta => {
+        const nombre = tarjeta.querySelector('h3').textContent.toLowerCase();
+        tarjeta.style.display = nombre.includes(filter) ? '' : 'none';
+    });
+});
+
+
+
+
+// Carrusel automático y manual
+(function(){
+    const slides = document.querySelectorAll('.carrusel .slides img');
+    const prevBtn = document.querySelector('.carrusel .prev');
+    const nextBtn = document.querySelector('.carrusel .next');
+    const dots = document.querySelectorAll('.carrusel .dot');
+    let index = 0;
+    let interval = setInterval(nextSlide, 4000);
+
+    function showSlide(i){
+        slides.forEach(slide => slide.classList.remove('active'));
+        dots.forEach(dot => dot.classList.remove('active'));
+        slides[i].classList.add('active');
+        dots[i].classList.add('active');
+        index = i;
+    }
+
+    function nextSlide(){
+        let next = index + 1 < slides.length ? index + 1 : 0;
+        showSlide(next);
+    }
+
+    function prevSlide(){
+        let prev = index - 1 >= 0 ? index - 1 : slides.length - 1;
+        showSlide(prev);
+    }
+
+    nextBtn.addEventListener('click', function(){ nextSlide(); resetInterval(); });
+    prevBtn.addEventListener('click', function(){ prevSlide(); resetInterval(); });
+
+    dots.forEach(dot => {
+        dot.addEventListener('click', function(){
+            showSlide(parseInt(dot.dataset.index));
+            resetInterval();
+        });
+    });
+
+    function resetInterval(){
+        clearInterval(interval);
+        interval = setInterval(nextSlide, 4000);
+    }
+
+    // Mostrar la primera imagen al cargar
+    showSlide(0);
+})();
+
+</script>
+
+</body>
+</html>
